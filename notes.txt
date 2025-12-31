@@ -1,0 +1,1 @@
+1) Empty lines in sample file currently end the program. Should we ignore them instead?
