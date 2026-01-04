@@ -9,21 +9,7 @@ import (
 
 var ErrInvalid = errors.New("invalid data format")
 
-type Room struct {
-	Name string
-	X    int
-	Y    int
-	ID   int // potentially redundant, might remove later
-}
 
-type Farm struct {
-	Ants     int
-	Rooms    []Room
-	NameToID map[string]int
-	Adj      [][]int
-	StartID  int
-	EndID    int
-}
 
 func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 	f, err := os.Open(path)
@@ -90,7 +76,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 					nextIsEnd = false
 				}
 			} else {
-				// Regular comment: ignore (not printed)
+				printable = append(printable, trim)
 			}
 			continue
 		}
@@ -131,7 +117,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				room.ID = len(farm.Rooms)
 				farm.Rooms = append(farm.Rooms, room)
 				farm.NameToID[room.Name] = room.ID
-				farm.Adj = append(farm.Adj, []int{})
+				farm.Adj = append(farm.Adj, []int{}) // reserve slot
 
 				if nextIsStart {
 					if farm.StartID != -1 {
@@ -161,33 +147,31 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				return nil, Farm{}, ErrInvalid
 			}
 
-			a, b, ok := parseLinkLine(trim)
+			A, B, ok := parseLinkLine(trim)
 			if !ok {
 				return nil, Farm{}, ErrInvalid
 			}
-			ida, okA := farm.NameToID[a]
-			idb, okB := farm.NameToID[b]
-			if !okA || !okB {
+
+			// Check whether rooms exist, and don't allow self-linking
+			idA, okA := farm.NameToID[A]
+			idB, okB := farm.NameToID[B]
+			if !okA || !okB || (idA == idB) {
 				return nil, Farm{}, ErrInvalid
 			}
-			if ida == idb {
-				// self-link is allowed by spec (they mention it),
-				// but it's useless. We'll accept it but prevent duplicate handling.
-			}
 
-			u, v := ida, idb
-			if u > v {
-				u, v = v, u
+			// incorporate bidirectionality to recognize mirrors
+			if idA > idB {
+				idA, idB = idB, idA
 			}
-			key := [2]int{u, v}
+			key := [2]int{idA, idB}
 			if _, exists := edgeSet[key]; exists {
 				return nil, Farm{}, ErrInvalid
 			}
 			edgeSet[key] = struct{}{}
 
 			// Add undirected edge
-			farm.Adj[ida] = append(farm.Adj[ida], idb)
-			farm.Adj[idb] = append(farm.Adj[idb], ida)
+			farm.Adj[idA] = append(farm.Adj[idA], idB)
+			farm.Adj[idB] = append(farm.Adj[idB], idA)
 
 			printable = append(printable, trim)
 
@@ -210,7 +194,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 	if farm.StartID == farm.EndID { // Redundant, room name uniqueness is already enforced
 		return nil, Farm{}, ErrInvalid
 	}
-	// If ##start/##end was last line, then "next room" missing => invalid
+	// If ##start/##end was last line, invalid
 	if nextIsStart || nextIsEnd {
 		return nil, Farm{}, ErrInvalid
 	}

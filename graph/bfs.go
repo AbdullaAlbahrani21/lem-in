@@ -8,6 +8,7 @@ func ShortestPathBFS(farm parser.Farm) ([]int, bool) {
 
 	visited := make([]bool, n)
 	prev := make([]int, n)
+	// Change sentinel value in prev from 0 to -1
 	for i := range prev {
 		prev[i] = -1
 	}
@@ -40,7 +41,7 @@ func ShortestPathBFS(farm parser.Farm) ([]int, bool) {
 		}
 	}
 
-	if !visited[end] {
+	if !visited[end] { // Should be unreachable
 		return nil, false
 	}
 
@@ -48,7 +49,7 @@ func ShortestPathBFS(farm parser.Farm) ([]int, bool) {
 	path := make([]int, 0)
 	for i := end; i != -1; i = prev[i] {
 		path = append(path, i)
-		if i == start {
+		if i == start { // probably unreachable
 			break
 		}
 	}
