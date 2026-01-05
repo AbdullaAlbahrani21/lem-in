@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"lem-in/parser"
 	"lem-in/graph"
+	"lem-in/parser"
 	"os"
 )
 
@@ -21,9 +21,9 @@ func main() {
 		return
 	}
 
-		// Find shortest path using BFS
-	_, ok := graph.ShortestPathBFS(farm)
-	if !ok {
+	fg, source, sink := graph.BuildFlowNetwork(farm)
+	maxF := fg.MaxFlowEdmondsKarp(source, sink)
+	if maxF == 0 {
 		fmt.Println("ERROR: invalid data format")
 		return
 	}
