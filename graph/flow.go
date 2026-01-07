@@ -105,7 +105,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 		for node := sink; node != source; {
 			prevNode := parentV[node]
 			index := parentE[node]
-			if index < 0 { // Shouldn't happen if BFS is correct; bail out safely
+			if index < 0 { // Shouldn't happen if BFS is correct
 				bottleneck = 0
 				break
 			}
