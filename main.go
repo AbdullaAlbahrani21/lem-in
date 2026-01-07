@@ -28,6 +28,18 @@ func main() {
 		return
 	}
 
+	pathIDs, err := graph.ExtractPaths(fg, farm, source, sink)
+	if err != nil || len(pathIDs) == 0 {
+		fmt.Println("ERROR: invalid data format")
+		return
+	}
+
+	// paths, err := graph.NormalizePaths(farm, pathIDs)
+	// if err != nil {
+	// 	fmt.Println("ERROR: invalid data format")
+	// 	return
+	// }
+
 	// For now: just print the parsed (printable) input exactly as expected.
 	// Next milestones will append the moves after a blank line.
 	for i, line := range printable {

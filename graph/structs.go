@@ -9,3 +9,9 @@ type Edge struct {
 type FlowGraph struct {
 	graph [][]Edge
 }
+
+type Path struct {
+	Rooms []int
+	Names []string
+	Len   int // number of moves needed along this path (edges)
+}
