@@ -22,8 +22,8 @@ func main() {
 	}
 
 	fg, source, sink := graph.BuildFlowNetwork(farm)
-	maxF := fg.MaxFlowEdmondsKarp(source, sink)
-	if maxF == 0 {
+	maxFlow := fg.MaxFlowEdmondsKarp(source, sink)
+	if maxFlow == 0 {
 		fmt.Println("ERROR: invalid data format")
 		return
 	}
