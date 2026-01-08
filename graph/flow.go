@@ -46,7 +46,10 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 	source := outNode(farm.StartID)
 	sink := inNode(farm.EndID)
 	return fg, source, sink
+	
 }
+
+
 
 // MaxFlowEdmondsKarp computes max flow from s to t using Edmonds–Karp (BFS augmenting paths).
 // It mutates the graph capacities (residual graph). Returns the max flow value.
@@ -79,7 +82,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 			node := queue[head]
 			head++
 
-			for index, edge := range fg.graph[node] {
+			for idx, edge := range fg.graph[node] {
 				if edge.cap <= 0 {
 					continue // no residual capacity
 				}
@@ -87,7 +90,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 					continue // already discovered
 				}
 				parentV[edge.to] = node
-				parentE[edge.to] = index
+				parentE[edge.to] = idx
 				queue = append(queue, edge.to)
 				if edge.to == sink {
 					break
@@ -104,13 +107,13 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 		bottleneck := INF
 		for node := sink; node != source; {
 			prevNode := parentV[node]
-			index := parentE[node]
-			if index < 0 { // Shouldn't happen if BFS is correct
+			idx := parentE[node]
+			if idx < 0 { // Shouldn't happen if BFS is correct
 				bottleneck = 0
 				break
 			}
-			if fg.graph[prevNode][index].cap < bottleneck {
-				bottleneck = fg.graph[prevNode][index].cap
+			if fg.graph[prevNode][idx].cap < bottleneck {
+				bottleneck = fg.graph[prevNode][idx].cap
 			}
 			node = prevNode
 		}
@@ -121,11 +124,11 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 		// Augment flow along the path: decrease forward caps, increase reverse caps
 		for node := sink; node != source; {
 			prevNode := parentV[node]
-			index := parentE[node]
-			revIndex := fg.graph[prevNode][index].rev
+			idx := parentE[node]
+			revIdx := fg.graph[prevNode][idx].rev
 
-			fg.graph[prevNode][index].cap -= bottleneck
-			fg.graph[node][revIndex].cap += bottleneck
+			fg.graph[prevNode][idx].cap -= bottleneck
+			fg.graph[node][revIdx].cap += bottleneck
 
 			node = prevNode
 		}

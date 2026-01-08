@@ -19,7 +19,7 @@ func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, e
 		return nil, fmt.Errorf("unexpected source/sink mapping")
 	}
 
-	type step struct{ node, index int } // record forward edges used
+	type step struct{ node, idx int } // record forward edges used
 
 	// DFS that tries to reach sink following edges that carry flow (>0 on reverse cap).
 	// It records the chosen edge sequence in `pathEdges`.
@@ -30,16 +30,40 @@ func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, e
 		}
 		seen[currentNode] = true
 
-		for index := range fg.graph[currentNode] {
-			if flowOnEdge(fg, currentNode, index) <= 0 {
+		for idx := range fg.graph[currentNode] {
+			// Only follow edges that currently carry flow.
+			if flowOnEdge(fg, currentNode, idx) <= 0 {
 				continue
 			}
-			nextNode := fg.graph[currentNode][index].to
-			if seen[nextNode] {
+			nextNode := fg.graph[currentNode][idx].to
+
+			if isOutNode(currentNode) && isInNode(nextNode) {
+				u := roomIDOfNode(currentNode)
+				v := roomIDOfNode(nextNode)
+
+				// out(v)->in(v) is reverse of room-cap edge; ignore
+				if u == v {
+					continue
+				}
+				// only accept real tunnels
+				if !isNeighbor(farm, u, v) {
+					continue
+				}
+
+			} else if isInNode(currentNode) && isOutNode(nextNode) {
+				u := roomIDOfNode(currentNode)
+				v := roomIDOfNode(nextNode)
+
+				// only allow in(v)->out(v)
+				if u != v {
+					continue
+				}
+
+			} else {
 				continue
 			}
 
-			*pathEdges = append(*pathEdges, step{node: currentNode, index: index})
+			*pathEdges = append(*pathEdges, step{node: currentNode, idx: idx})
 			if dfs(nextNode, seen, pathEdges) {
 				return true
 			}
@@ -67,16 +91,30 @@ func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, e
 		// Replay the edges to track node visitation and record rooms when entering in-nodes.
 		currentNode := source
 		for _, step := range pathEdges {
-			// sanity: edges should be consecutive
 			if step.node != currentNode {
 				return nil, fmt.Errorf("internal error: non-consecutive extracted edges")
 			}
-			currentNode = fg.graph[step.node][step.index].to
-			if isInNode(currentNode) {
-				roomID := roomIDOfNode(currentNode)
-				// In a correct setup, only consecutive duplicates are possible.
-				if roomPath[len(roomPath)-1] != roomID {
-					roomPath = append(roomPath, roomID)
+
+			from := currentNode
+			to := fg.graph[step.node][step.idx].to
+			currentNode = to
+
+			// Record movement ONLY on real tunnel edges: out(u) -> in(v)
+			if isOutNode(from) && isInNode(to) {
+				u := roomIDOfNode(from)
+				v := roomIDOfNode(to)
+
+				// Must correspond to a real tunnel in the original farm
+				if u < 0 || u >= len(farm.Rooms) || v < 0 || v >= len(farm.Rooms) {
+					return nil, fmt.Errorf("internal error: decoded tunnel out of range")
+				}
+				if !isNeighbor(farm, u, v) {
+					// Not a real tunnel step; ignore (or error while debugging)
+					continue
+				}
+
+				if roomPath[len(roomPath)-1] != v {
+					roomPath = append(roomPath, v)
 				}
 			}
 		}
@@ -90,7 +128,7 @@ func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, e
 
 		// Consume exactly 1 unit of flow along the extracted path.
 		for _, step := range pathEdges {
-			consumeOneUnit(fg, step.node, step.index)
+			consumeOneUnit(fg, step.node, step.idx)
 		}
 
 		paths = append(paths, roomPath)

@@ -32,7 +32,7 @@ func NormalizePaths(farm parser.Farm, pathIDs [][]int) ([]Path, error) {
 			Rooms: append([]int(nil), path...), // copy for safety
 			Names: names,
 			Len:   len(path) - 1,
-		})	
+		})
 	}
 
 	return output, nil
