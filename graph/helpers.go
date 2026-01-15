@@ -44,26 +44,3 @@ func isNeighbor(farm parser.Farm, u, v int) bool {
 	}
 	return false
 }
-
-func decodeTunnelEdge(farm parser.Farm, fromNode, toNode int) (u, v int, ok bool) {
-	// Must be out(u) -> in(v)
-	if !isOutNode(fromNode) || !isInNode(toNode) {
-		return 0, 0, false
-	}
-
-	u = roomIDOfNode(fromNode)
-	v = roomIDOfNode(toNode)
-
-	// Must be a real tunnel in the original graph
-	if u < 0 || u >= len(farm.Rooms) || v < 0 || v >= len(farm.Rooms) {
-		return 0, 0, false
-	}
-	if !isNeighbor(farm, u, v) {
-		return 0, 0, false
-	}
-	// Also prevent start->start nonsense unless it’s explicitly a self-link
-	if u == v && !isNeighbor(farm, u, u) {
-		return 0, 0, false
-	}
-	return u, v, true
-}
