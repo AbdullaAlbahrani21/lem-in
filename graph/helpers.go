@@ -19,8 +19,8 @@ func roomIDOfNode(x int) int {
 // flowOnEdge returns how much flow currently exists on the forward edge u->(edge index).
 // That amount is stored as residual capacity on the reverse edge.
 func flowOnEdge(fg *FlowGraph, u, idx int) int {
-	e := fg.graph[u][idx]
-	rev := fg.graph[e.to][e.rev]
+	edge := fg.graph[u][idx]
+	rev := fg.graph[edge.to][edge.rev]
 	return rev.cap
 }
 

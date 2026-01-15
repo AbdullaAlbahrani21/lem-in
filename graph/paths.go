@@ -38,24 +38,24 @@ func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, e
 			nextNode := fg.graph[currentNode][idx].to
 
 			if isOutNode(currentNode) && isInNode(nextNode) {
-				u := roomIDOfNode(currentNode)
-				v := roomIDOfNode(nextNode)
+				currentID := roomIDOfNode(currentNode)
+				nextID := roomIDOfNode(nextNode)
 
 				// out(v)->in(v) is reverse of room-cap edge; ignore
-				if u == v {
+				if currentID == nextID {
 					continue
 				}
 				// only accept real tunnels
-				if !isNeighbor(farm, u, v) {
+				if !isNeighbor(farm, currentID, nextID) {
 					continue
 				}
 
 			} else if isInNode(currentNode) && isOutNode(nextNode) {
-				u := roomIDOfNode(currentNode)
-				v := roomIDOfNode(nextNode)
+				currentID := roomIDOfNode(currentNode)
+				nextID := roomIDOfNode(nextNode)
 
 				// only allow in(v)->out(v)
-				if u != v {
+				if currentID != nextID {
 					continue
 				}
 

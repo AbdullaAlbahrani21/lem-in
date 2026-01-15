@@ -11,20 +11,20 @@ func main() {
 	if len(os.Args) != 2 {
 		// The audit usually doesn't care about this exact wording,
 		// but we must not crash; treat as invalid input.
-		fmt.Println("ERROR: file not provided.")
+		fmt.Println("ERROR: input file not provided.")
 		return
 	}
 
 	printable, farm, err := parser.ParseFarmFile(os.Args[1])
 	if err != nil {
-		fmt.Println("ERROR: file pasrsing failed.")
+		fmt.Println(err.Error())
 		return
 	}
 
 	fg, source, sink := graph.BuildFlowNetwork(farm)
 	maxFlow := fg.MaxFlowEdmondsKarp(source, sink)
 	if maxFlow == 0 {
-		fmt.Println("ERROR: No path from start to end.")
+		fmt.Println("ERROR: no path from start to end.")
 		return
 	}
 

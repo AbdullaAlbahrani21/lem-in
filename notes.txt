@@ -1,11 +1,16 @@
-1) Empty lines in sample file currently end the program. Should we ignore them instead?
-2) can we duplicate tunnels in input fiile
-3) more detailed error handling (for input file)
-4) don't allow duplicate coordinates
-5) Can we remove room.ID?
-6) consider merging isLinkLine and parseLinkLine
-7) check whitespace and newline handling for consistency
+1) Empty lines in sample file currently end the program. Should we ignore them instead? [CHECKED]
+
+2) can we duplicate tunnels in input fiile [CHECKED]
+
+3) more detailed error handling (for input file) [CHECKED]
+
+4) don't allow duplicate coordinates [CHECKED]
+
+5) Can we remove room.ID? [CHECKED]
+
+6) check whitespace and newline handling for consistency [CHECKED]
 
 
-a) switch ## no command -> return error "unknown command"
+a) switch ## no command -> return error "unknown command" [CHECKED]
 b) 
+
