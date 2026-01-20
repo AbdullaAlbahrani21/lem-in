@@ -7,10 +7,8 @@ import (
 	"strings"
 )
 
-// Parser-facing errors.
-// main.go prints these verbatim.
 var (
-	ErrInvalid      = errors.New("INPUT ERROR: invalid data format. please check README.MD file for usage info")
+	ErrInvalid      = errors.New("INPUT ERROR: invalid data format. Please check README.MD file for usage info")
 	ErrOpen         = errors.New("INPUT ERROR: unable to open input file")
 	ErrCommand      = errors.New("INPUT ERROR: unknown command found")
 	ErrAnts         = errors.New("INPUT ERROR: Invalid number of ants")
@@ -38,10 +36,6 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 
 	sc := bufio.NewScanner(f)
 
-	// Parsing phases:
-	// 1) ants
-	// 2) rooms (until we see a link line name1-name2)
-	// 3) links
 	const (
 		phaseAnts  = 0
 		phaseRooms = 1
@@ -53,7 +47,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 	nextIsStart := false
 	nextIsEnd := false
 
-	// Track duplicates for tunnels (e.g. 0-2 and 2-0 are considered the same)
+	// Track duplicates for tunnels and room coordinates (e.g. 0-2 and 2-0 are considered the same)
 	edgeSet := make(map[[2]int]struct{})
 	coordSet := make(map[[2]int]struct{})
 
@@ -96,7 +90,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 		case phaseAnts:
 			ants, ok := parsePositiveInt(trim)
 			if !ok {
-				return nil, Farm{}, ErrAnts
+				return nil, Farm{}, ErrInvalid
 			}
 			farm.Ants = ants
 			printable = append(printable, trim)
@@ -203,6 +197,11 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 	// if farm.Ants <= 0 { // Redundant, already checked in parsePositiveInt
 	// 	return nil, Farm{}, ErrInvalid
 	// }
+
+	if lineNo == 0 {
+		return nil, Farm{}, ErrInvalid
+	}
+
 	if farm.StartID == -1 || farm.EndID == -1 {
 		return nil, Farm{}, ErrStartEnd
 	}

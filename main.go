@@ -9,8 +9,6 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		// The audit usually doesn't care about this exact wording,
-		// but we must not crash; treat as invalid input.
 		fmt.Println("ERROR: input file not provided.")
 		return
 	}
