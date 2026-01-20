@@ -10,27 +10,13 @@ import (
 
 // SimulateMoves produces the movement lines (each line = one turn) for the given paths,
 // using antToPath assignment (1..nAnts) and paths[i].Assigned counts.
-//
-// Precondition: paths are node-disjoint (except start/end), and each path starts at start and ends at end.
 func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, error) {
 	nAnts := farm.Ants
-	if nAnts == 0 { // probably redundant
-		return nil, fmt.Errorf("no ants")
-	}
-	if len(paths) == 0 { // probably redundant
-		return nil, fmt.Errorf("no paths")
-	}
-	if len(antToPath) != nAnts+1 { // probably redundant
-		return nil, fmt.Errorf("antToPath length mismatch")
-	}
 
 	// For each path, build a queue of ants assigned to it in increasing ant ID order.
 	assignedQueues := make([][]int, len(paths))
 	for ant := 1; ant <= nAnts; ant++ {
 		path := antToPath[ant]
-		if path < 0 || path >= len(paths) { // probably redundant
-			return nil, fmt.Errorf("invalid path index for ant %d", ant)
-		}
 		assignedQueues[path] = append(assignedQueues[path], ant)
 	}
 
@@ -121,17 +107,15 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 			return moves[i].ant < moves[j].ant
 		})
 
-		out := make([]string, 0, len(moves))
-		for _, m := range moves {
-			out = append(out, m.text)
+		output := make([]string, 0, len(moves))
+		for _, move := range moves {
+			output = append(output, move.text)
 		}
 
-		if len(out) > 0 {
-			lines = append(lines, strings.Join(out, " "))
-		} else {
-			// If nothing moved but not all ants at end, we'd be stuck => bug or inconsistent assignment.
+		if len(output) == 0 { // final defensive check
 			return nil, fmt.Errorf("simulation stuck before all ants reached end")
 		}
+		lines = append(lines, strings.Join(output, " "))
 	}
 
 	return lines, nil

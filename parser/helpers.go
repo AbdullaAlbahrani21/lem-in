@@ -1,7 +1,6 @@
 package parser
 
 import (
-	"fmt"
 	"strconv"
 	"strings"
 )
@@ -19,7 +18,7 @@ func parsePositiveInt(s string) (int, bool) {
 }
 
 func parseRoomLine(line string) (Room, bool) {
-	// Format: name x y (space-separated)
+	// Format: name x y
 	parts := strings.Fields(line)
 	if len(parts) != 3 {
 		return Room{}, false
@@ -35,7 +34,6 @@ func parseRoomLine(line string) (Room, bool) {
 
 func isLinkLine(line string) bool {
 	// A link is name1-name2 with exactly one hyphen, no spaces.
-	// (Room names have no spaces, so this is safe.)
 	if strings.ContainsAny(line, " \t") {
 		return false
 	}
@@ -51,18 +49,4 @@ func parseLinkLine(line string) (string, string, bool) {
 	a := parts[0]
 	b := parts[1]
 	return a, b, true
-}
-
-// Optional helper for debugging (not used now)
-func (f Farm) String() string {
-	return fmt.Sprintf("Ants=%d Rooms=%d Links=%d Start=%d End=%d",
-		f.Ants, len(f.Rooms), countEdges(f.Adj), f.StartID, f.EndID)
-}
-
-func countEdges(adj [][]int) int {
-	sum := 0
-	for _, n := range adj {
-		sum += len(n)
-	}
-	return sum / 2
 }

@@ -55,5 +55,4 @@ func main() {
 	for _, line := range moves {
 		fmt.Println(line)
 	}
-
 }

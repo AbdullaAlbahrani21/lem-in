@@ -31,8 +31,6 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 		fg.AddEdge(inNode(v), outNode(v), capacity)
 	}
 
-	// Tunnel edges: u_out -> v_in and v_out -> u_in (cap 1 each)
-	// farm.Adj is undirected; it contains both directions already.
 	// To avoid adding duplicates here, only add when u < v.
 	for u := 0; u < nRooms; u++ {
 		for _, v := range farm.Adj[u] {
@@ -49,16 +47,10 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 	
 }
 
-
-
-// MaxFlowEdmondsKarp computes max flow from s to t using Edmonds–Karp (BFS augmenting paths).
+// MaxFlowEdmondsKarp computes max flow from source to sink using Edmonds–Karp (BFS augmenting paths).
 // It mutates the graph capacities (residual graph). Returns the max flow value.
 func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 	n := len(fg.graph)
-	if source < 0 || source >= n || sink < 0 || sink >= n || source == sink { // probably redundant
-		return 0
-	}
-
 	flow := 0
 
 	// parentV[v] = previous vertex on BFS path to v
@@ -103,22 +95,16 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 			break
 		}
 
-		// Find bottleneck capacity along the path s -> ... -> t
+		// Find bottleneck capacity along the path source -> ... -> sink
 		bottleneck := INF
 		for node := sink; node != source; {
 			prevNode := parentV[node]
 			idx := parentE[node]
-			if idx < 0 { // Shouldn't happen if BFS is correct
-				bottleneck = 0
-				break
-			}
+
 			if fg.graph[prevNode][idx].cap < bottleneck {
 				bottleneck = fg.graph[prevNode][idx].cap
 			}
 			node = prevNode
-		}
-		if bottleneck <= 0 { // probably redundant
-			break
 		}
 
 		// Augment flow along the path: decrease forward caps, increase reverse caps

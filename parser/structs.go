@@ -4,7 +4,7 @@ type Room struct {
 	Name string
 	X    int
 	Y    int
-	ID   int // potentially redundant, might remove later
+	ID   int
 }
 
 type Farm struct {
