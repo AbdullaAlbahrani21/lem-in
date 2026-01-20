@@ -58,7 +58,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 
 		trim := strings.TrimSpace(line)
 		if trim == "" {
-			// Empty lines are usually not expected; treat as invalid to be strict.
+			// Empty lines are not expected; treat as invalid
 			return nil, Farm{}, ErrInvalid
 		}
 
@@ -68,7 +68,6 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				// Commands
 				switch trim {
 				case "##start":
-					// meaningful command; include in printable output
 					printable = append(printable, trim)
 					nextIsStart = true
 					nextIsEnd = false
@@ -79,13 +78,13 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				default:
 					return nil, Farm{}, ErrCommand
 				}
-			} else {
+			} else { // Comment found
 				printable = append(printable, trim)
 			}
 			continue
 		}
 
-		// Not a comment/command: must be ants/room/link depending on phase.
+		// Not a comment/command: must be ants/room/link
 		switch phase {
 		case phaseAnts:
 			ants, ok := parsePositiveInt(trim)
@@ -111,9 +110,6 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				if strings.HasPrefix(room.Name, "L") || strings.HasPrefix(room.Name, "#") {
 					return nil, Farm{}, ErrName
 				}
-				// if strings.ContainsAny(room.Name, " \t") { // Technically redundant because we used Fields earlier, could remove
-				// 	return nil, Farm{}, ErrInvalid
-				// }
 				if _, exists := farm.NameToID[room.Name]; exists {
 					return nil, Farm{}, ErrDuplName
 				}
@@ -168,7 +164,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 				return nil, Farm{}, ErrTunnelFormat
 			}
 
-			// incorporate bidirectionality to recognize mirrors
+			// Incorporate bidirectionality to recognize mirrors
 			if idA > idB {
 				idA, idB = idB, idA
 			}
@@ -184,7 +180,7 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 
 			printable = append(printable, trim)
 
-		default: // Likely unreachable
+		default:
 			return nil, Farm{}, ErrInvalid
 		}
 	}
@@ -205,9 +201,6 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 	if farm.StartID == -1 || farm.EndID == -1 {
 		return nil, Farm{}, ErrStartEnd
 	}
-	// if farm.StartID == farm.EndID { // Redundant, room name uniqueness is already enforced
-	// 	return nil, Farm{}, ErrInvalid
-	// }
 	// If ##start/##end was last line, invalid
 	if nextIsStart || nextIsEnd {
 		return nil, Farm{}, ErrInvalid

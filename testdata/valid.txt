@@ -1,4 +1,3 @@
-
 12
 ##start
 richard 0 6
@@ -15,4 +14,3 @@ gilfoyle-peter
 gilfoyle-erlich
 richard-erlich
 erlich-jimYoung
-jimYoung-peter
