@@ -189,11 +189,6 @@ func ParseFarmFile(path string) (printable []string, farm Farm, err error) {
 		return nil, Farm{}, ErrInvalid
 	}
 
-	// Final validations
-	// if farm.Ants <= 0 { // Redundant, already checked in parsePositiveInt
-	// 	return nil, Farm{}, ErrInvalid
-	// }
-
 	if lineNo == 0 {
 		return nil, Farm{}, ErrInvalid
 	}
