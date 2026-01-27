@@ -8,7 +8,7 @@ func NewFlowGraph(n int) *FlowGraph {
 	return &FlowGraph{graph: make([][]Edge, n)}
 }
 
-// AddEdge adds a directed edge u->v with capacity cap, and a reverse edge v->u with capacity 0.
+// AddEdge adds a directed edge u-v with capacity cap, and a reverse edge v-u with capacity 0.
 func (fg *FlowGraph) AddEdge(u, v, cap int) {
 	fwd := Edge{to: v, rev: len(fg.graph[v]), cap: cap}
 	rev := Edge{to: u, rev: len(fg.graph[u]), cap: 0}
@@ -22,7 +22,7 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 
 	fg := NewFlowGraph(N)
 
-	// Room capacity edges: vin -> vout
+	// Room capacity edges: vin-vout
 	for v := 0; v < nRooms; v++ {
 		capacity := 1
 		if v == farm.StartID || v == farm.EndID {
@@ -31,7 +31,7 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 		fg.AddEdge(inNode(v), outNode(v), capacity)
 	}
 
-	// To avoid adding duplicates here, only add when u < v.
+	// To avoid adding duplicates, only add when u < v.
 	for u := 0; u < nRooms; u++ {
 		for _, v := range farm.Adj[u] {
 			if u < v {
