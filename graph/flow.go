@@ -54,7 +54,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 	flow := 0
 
 	// parentV[v] = previous vertex on BFS path to v
-	// parentE[v] = which edge index in fg.g[parentV[v]] was used to reach v
+	// parentE[v] = which edge index in fg.graph[parentV[v]] was used to reach v
 	parentV := make([]int, n)
 	parentE := make([]int, n)
 
