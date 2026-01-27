@@ -9,7 +9,7 @@ import (
 
 func main() {
 	if len(os.Args) != 2 {
-		fmt.Println("ERROR: input file not provided.")
+		fmt.Println("malformed arguments. Usage: go run . INPUTFILE.txt")
 		return
 	}
 

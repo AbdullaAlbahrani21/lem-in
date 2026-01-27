@@ -55,11 +55,11 @@ cd lem-in
 
 go build
 
-./lem-in < testdata/valid.txt
+./lem-in testdata/valid.txt
 
 or
 
-go run . < testdata/valid.txt
+go run . testdata/valid.txt
 
 
 ##The input consists of:
