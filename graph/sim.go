@@ -48,11 +48,9 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 				}
 
 				next := i + 1
-				// If next is end, always allowed (stacking at end)
+				// If next is end, always allowed
 				if next == last {
 					state.positions[i] = 0
-					// We don't need to store multiple ants at end; but for printing we treat it as a move.
-					// We'll temporarily place it, then immediately "count it" and clear that slot.
 					moves = append(moves, move{
 						ant:  ant,
 						text: "L" + strconv.Itoa(ant) + "-" + path.Names[last],
@@ -74,7 +72,6 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 			}
 
 			// 2) Inject a new ant from start into room index 1 if possible
-			// You can inject at most one ant per path per turn (because the first tunnel is capacity 1 per turn).
 			if state.nextAntIdx < len(assignedQueues[pathIdx]) {
 				if last == 1 {
 					// Special case: path is start->end directly.
