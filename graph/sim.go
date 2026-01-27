@@ -74,8 +74,7 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 			// 2) Inject a new ant from start into room index 1 if possible
 			if state.nextAntIdx < len(assignedQueues[pathIdx]) {
 				if last == 1 {
-					// Special case: path is start->end directly.
-					// We can send one ant directly to end per turn on this path.
+					// Special case: path is start->end directly. Send one ant directly to end per turn on this path.
 					ant := assignedQueues[pathIdx][state.nextAntIdx]
 					state.nextAntIdx++
 					moves = append(moves, move{
