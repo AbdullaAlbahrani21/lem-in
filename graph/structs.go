@@ -18,11 +18,11 @@ type Path struct {
 }
 
 type pathState struct {
-	positions []int // len = len(path.Names); positions[0] unused (start implicit)
-	nextAntIdx   int   // next ant to inject from assignedQueues[path]
+	positions  []int // len = len(path.Names)
+	nextAntIdx int   // next ant to inject from assignedQueues[path]
 }
 
 type move struct {
-    ant  int
-    text string
+	ant  int
+	text string
 }

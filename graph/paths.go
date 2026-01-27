@@ -10,8 +10,6 @@ import (
 func ExtractPaths(fg *FlowGraph, farm parser.Farm, source, sink int) ([][]int, error) {
 	type step struct{ node, idx int } // record forward edges used
 
-	// DFS that tries to reach sink following edges that carry flow.
-	// It records the chosen edge sequence in `pathEdges`.
 	var dfs func(currentNode int, seen []bool, pathEdges *[]step) bool
 	dfs = func(currentNode int, seen []bool, pathEdges *[]step) bool {
 		if currentNode == sink {

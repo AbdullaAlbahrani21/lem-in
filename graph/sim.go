@@ -20,10 +20,6 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 		assignedQueues[path] = append(assignedQueues[path], ant)
 	}
 
-	// For each path, positions[k] holds the ant ID currently in room index k of that path.
-	// We do not store index 0 (start) because start can hold unlimited ants and is implicit.
-	// Indices run 1..last (where last is end). End can hold multiple ants, but we can still store it.
-
 	states := make([]pathState, len(paths))
 	for i := range paths {
 		states[i] = pathState{
@@ -45,7 +41,6 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 			last := len(path.Names) - 1 // end index in path
 
 			// 1) Move ants forward along the path (from end backward to 1)
-			// We move from last-1 down to 1 into i+1 if empty OR i+1 is end (end can stack).
 			for i := last - 1; i >= 1; i-- {
 				ant := state.positions[i]
 				if ant == 0 {
