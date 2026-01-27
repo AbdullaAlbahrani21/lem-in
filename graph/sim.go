@@ -36,6 +36,7 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 	for movedToEnd < nAnts {
 		moves := make([]move, 0)
 
+		// Process each path for this turn
 		for pathIdx := range paths {
 			path := paths[pathIdx]
 			state := &states[pathIdx]
