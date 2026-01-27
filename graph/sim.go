@@ -20,10 +20,11 @@ func SimulateMoves(farm parser.Farm, paths []Path, antToPath []int) ([]string, e
 		assignedQueues[path] = append(assignedQueues[path], ant)
 	}
 
+	// Initialize path states
 	states := make([]pathState, len(paths))
 	for i := range paths {
 		states[i] = pathState{
-			positions:  make([]int, len(paths[i].Names)), // positions[0] unused
+			positions:  make([]int, len(paths[i].Names)),
 			nextAntIdx: 0,
 		}
 	}
