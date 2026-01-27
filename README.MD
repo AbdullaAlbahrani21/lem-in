@@ -124,7 +124,7 @@ Links reference undefined rooms
 
 No valid path exists between start and end
 
-Testing
+## Testing
 
 Sample test cases are available in the testdata directory.
 
@@ -135,8 +135,3 @@ Sample test cases are available in the testdata directory.
 
 Mohammed Alaali
 Abdulla Albahrani
-
-
-## License
-
-This project is provided for educational purposes.
