@@ -2,9 +2,7 @@ package graph
 
 import "sort"
 
-// AssignAnts assigns ants to paths to minimize total turns.
-// Returns a slice `antToPath` where antToPath[antID] = pathIndex,
-// with antID starting at 1..nAnts (index 0 unused for convenience).
+// Assigns ants to paths to minimize total turns.
 func AssignAnts(nAnts int, paths []Path) []int {
 	antToPath := make([]int, nAnts+1) // 1-based indexing for ants
 
