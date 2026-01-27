@@ -48,7 +48,7 @@ func BuildFlowNetwork(farm parser.Farm) (*FlowGraph, int, int) {
 }
 
 // MaxFlowEdmondsKarp computes max flow from source to sink using Edmonds–Karp (BFS augmenting paths).
-// It mutates the graph capacities (residual graph). Returns the max flow value.
+// Mutates the residual graph. Returns the max flow value.
 func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 	n := len(fg.graph)
 	flow := 0
