@@ -58,8 +58,10 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 	parentV := make([]int, n)
 	parentE := make([]int, n)
 
+
+	// Main BFS loop, each iteration tries to find one more augmenting path
 	for {
-		// BFS to find shortest (in edges) augmenting path in residual graph
+		// Set sentinel values to parents
 		for i := 0; i < n; i++ {
 			parentV[i] = -1
 			parentE[i] = -1
@@ -90,7 +92,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 			}
 		}
 
-		// No augmenting path, done
+		// No augmenting path, exit loop
 		if parentV[sink] == -1 {
 			break
 		}
