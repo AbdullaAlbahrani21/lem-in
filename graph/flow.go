@@ -90,7 +90,7 @@ func (fg *FlowGraph) MaxFlowEdmondsKarp(source, sink int) int {
 			}
 		}
 
-		// No augmenting path => we're done
+		// No augmenting path, done
 		if parentV[sink] == -1 {
 			break
 		}
